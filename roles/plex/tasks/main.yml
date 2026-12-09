@@ -6,8 +6,12 @@
     path: "{{ plex_folder }}"
     state: directory
     mode: "755"
-    owner: root
-    group: root
+    # The user Plex runs as (PUID/PGID below), not root. On a NAS whose ACLs are
+    # inherited from the parent directory (UGOS) a root-owned folder leaves Plex
+    # read-only in its own library: it stays up but cannot write caches, logs or
+    # thumbnails.
+    owner: "{{ media_user_uid }}"
+    group: "{{ media_user_gid }}"
 
 - name: Set Plex devices list
   tags: plex

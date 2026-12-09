@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1] - 2026-12-08
+
+### Fixed
+- **plex**: `plex_folder` is now created owned by the media user (the container's
+  `PUID`/`PGID`) instead of `root:root`. On a NAS that derives ACLs from the parent
+  directory (UGOS), the root-owned folder left Plex unable to write under `/config`:
+  the server stayed up but every cache, log and thumbnail write failed with EACCES.
+
 ## [1.7.0] - 2026-10-22
 
 ### Added
